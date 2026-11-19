@@ -1,23 +1,25 @@
-import express from 'express';
+// Node — modules built-in (pas de npm install, mais il faut import)
 import { createServer } from 'http';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// npm — paquets (package.json / node_modules)
+import express from 'express';
 import { Server } from 'socket.io';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import eventRoutes from './routes/events.js';
 
+// Matcha — notre code
 import { connectDB, testConnection, query } from './config/database.js';
 import { initializeSocket } from './config/socket.js';
-
-// Routes
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import profileRoutes from './routes/profiles.js';
 import matchRoutes from './routes/matches.js';
 import chatRoutes from './routes/chat.js';
 import notificationRoutes from './routes/notifications.js';
+import eventRoutes from './routes/events.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

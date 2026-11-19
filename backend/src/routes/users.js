@@ -1,10 +1,13 @@
+// npm
 import { Router } from 'express';
+import xss from 'xss';
+
+// Matcha
 import { query, queryOne, queryAll, transaction } from '../config/database.js';
 import { authenticate } from '../middlewares/auth.js';
 import { upload, processImage, deleteImage, handleUploadError } from '../middlewares/upload.js';
 import { sanitizeString, isValidEmail, isValidName, sanitizeEmail } from '../utils/validators.js';
 import { deleteAccount, blockUser, unblockUser, getBlockedUsers } from '../controllers/users.js';
-import xss from 'xss';
 
 const router = Router();
 

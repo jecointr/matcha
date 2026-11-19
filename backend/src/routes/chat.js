@@ -1,8 +1,11 @@
+// npm
 import { Router } from 'express';
+import xss from 'xss';
+
+// Matcha
 import { query, queryOne, queryAll } from '../config/database.js';
 import { authenticate, requireVerified } from '../middlewares/auth.js';
 import { sendReaction, sendNotification } from '../config/socket.js';
-import xss from 'xss';
 
 const router = Router();
 

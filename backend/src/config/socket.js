@@ -1,4 +1,7 @@
+// npm
 import jwt from 'jsonwebtoken';
+
+// Matcha
 import { query, queryOne } from './database.js';
 
 // Store connected users: Map<userId, Set<socketId>>

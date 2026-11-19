@@ -1,14 +1,16 @@
+// npm
 import { Router } from 'express';
+
+// Matcha
 import { query, queryOne } from '../config/database.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
 import { generateToken, generateRandomToken, getTokenExpiry } from '../lib/jwt.js';
 import { sendVerificationEmail, sendPasswordResetEmail } from '../lib/mailer.js';
 import { authenticate } from '../middlewares/auth.js';
-// Imports pour l'OAuth Manuel
-import { 
-  getGoogleAuthURL, getGoogleUser, 
-  getGithubAuthURL, getGithubUser, 
-  handleOAuthUser 
+import {
+  getGoogleAuthURL, getGoogleUser,
+  getGithubAuthURL, getGithubUser,
+  handleOAuthUser
 } from '../lib/oauth.js';
 import {
   validateRegistration,
