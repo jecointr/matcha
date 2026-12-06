@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import { profileAPI } from '../services/api';
 import ProfileCard from '../components/profiles/ProfileCard';
 import Filters from '../components/profiles/Filters';
-import { Loader, Search, Users, Heart, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
+import MatchMoment from '../components/ui/MatchMoment';
+import { Loader, Users, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Alert } from '../components/ui/Input';
 
 const Browse = () => {
@@ -68,9 +68,8 @@ const Browse = () => {
         const profile = profiles.find(p => p.id === profileId);
         setMatchAlert({
           name: profile?.firstName || 'Someone',
-          id: profileId
+          photo: profile?.profilePicture
         });
-        setTimeout(() => setMatchAlert(null), 5000);
       }
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to like profile');
@@ -100,57 +99,17 @@ const Browse = () => {
   return (
     <div>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Discover</h1>
-          <p className="text-gray-500 dark:text-gray-400">Find your perfect match</p>
-        </div>
-
-        {/* Quick links */}
-        <div className="flex gap-2">
-          <Link
-            to="/search"
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors"
-          >
-            <Search className="w-4 h-4" />
-            Search
-          </Link>
-          <Link
-            to="/likes"
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors"
-          >
-            <Heart className="w-4 h-4" />
-            Likes
-          </Link>
-          <Link
-            to="/visitors"
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors"
-          >
-            <Eye className="w-4 h-4" />
-            Visitors
-          </Link>
-        </div>
+      <div className="mb-6">
+        <h1 className="text-3xl text-gray-900 dark:text-white">Discover</h1>
+        <p className="text-gray-500 dark:text-gray-400">Sorted by how well you match — distance, shared interests, fame.</p>
       </div>
 
-      {/* Match alert */}
       {matchAlert && (
-        <div className="mb-6 p-4 bg-linear-to-r from-primary-500 to-pink-500 text-white rounded-lg animate-fade-in shadow-md">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="text-3xl">🎉</div>
-              <div>
-                <p className="font-semibold text-lg">It's a Match!</p>
-                <p>You and {matchAlert.name} liked each other</p>
-              </div>
-            </div>
-            <Link
-              to={`/chat`}
-              className="px-4 py-2 bg-white text-primary-500 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-            >
-              Send Message
-            </Link>
-          </div>
-        </div>
+        <MatchMoment
+          name={matchAlert.name}
+          photo={matchAlert.photo}
+          onClose={() => setMatchAlert(null)}
+        />
       )}
 
       {/* Filters */}

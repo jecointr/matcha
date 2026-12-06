@@ -1,125 +1,112 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Heart, Star, Hash, Circle } from 'lucide-react';
-
+import { MapPin, Heart, Hash, User } from 'lucide-react';
 import { getPhotoUrl } from '../../utils/format';
 
-const ProfileCard = ({ profile, onLike, onUnlike, compact = false }) => {
-
+const ProfileCard = ({ profile, onLike, onUnlike }) => {
   const isConnected = profile.iLiked && profile.likedMe;
+  const photo = getPhotoUrl(profile.profilePicture);
 
   return (
-    <div className={`card p-0 overflow-hidden group hover:shadow-lg transition-all duration-200 flex flex-col ${compact ? '' : ''}`}>
-      {/* Photo Section */}
-      <Link to={`/profile/${profile.id}`} className="block relative shrink-0">
-        <div className={`relative ${compact ? 'h-48' : 'h-64'}`}>
-          {profile.profilePicture ? (
-            <img
-              src={getPhotoUrl(profile.profilePicture)}
-              alt={profile.firstName}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center transition-colors">
-              <span className="text-4xl text-gray-400 dark:text-gray-600 transition-colors">👤</span>
-            </div>
-          )}
-
-          {/* Online indicator */}
-          <div className={`absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full text-xs transition-colors ${
-            profile.isOnline 
-              ? 'bg-green-500 text-white' 
-              : 'bg-gray-900/60 text-white'
-          }`}>
-            <Circle className={`w-2 h-2 ${profile.isOnline ? 'fill-current' : ''}`} />
-            {profile.isOnline ? 'Online' : 'Offline'}
+    <article className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 flex flex-col">
+      <Link to={`/profile/${profile.id}`} className="relative block aspect-[3/4] bg-gray-200 dark:bg-gray-800">
+        {photo ? (
+          <img
+            src={photo}
+            alt={profile.firstName}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <User className="h-12 w-12 text-gray-400 dark:text-gray-600" />
           </div>
+        )}
 
-          {/* Match indicator */}
-          {isConnected && (
-            <div className="absolute top-3 left-3 bg-primary-500 text-white px-2 py-1 rounded-full text-xs flex items-center gap-1">
-              <Heart className="w-3 h-3" fill="currentColor" />
-              Match
-            </div>
-          )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/80 to-transparent" />
 
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-1 text-[11px] text-white">
+          <span className={`h-1.5 w-1.5 rounded-full ${profile.isOnline ? 'bg-emerald-400' : 'bg-white/55'}`} />
+          {profile.isOnline ? 'Online' : 'Offline'}
+        </div>
+
+        {isConnected && (
+          <div className="absolute top-3 right-3 rounded-full bg-white/95 px-2 py-1 text-[11px] font-medium text-gray-900">
+            Match
+          </div>
+        )}
+
+        <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+          <h3 className="truncate text-2xl font-medium leading-none">
+            {profile.firstName}, {profile.age}
+          </h3>
+          <p className="mt-1.5 flex items-center gap-1 text-sm text-white/80">
+            {(profile.city || profile.distance != null) && (
+              <>
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">
+                  {profile.city}
+                  {profile.distance != null && (
+                    <span>{profile.city ? ' · ' : ''}{profile.distance} km</span>
+                  )}
+                </span>
+                <span className="text-white/50">·</span>
+              </>
+            )}
+            <span className="shrink-0">Fame {profile.fameRating}</span>
+          </p>
         </div>
       </Link>
 
-      {/* Info Section */}
-      <div className="p-4 flex flex-col grow">
-        
-        {/* Header: Name + Fame */}
-        <div className="flex justify-between items-start mb-2">
-          <div className="min-w-0">
-            <Link to={`/profile/${profile.id}`} className="hover:text-primary-500 transition-colors">
-              <h3 className="font-semibold text-lg text-gray-900 dark:text-white truncate transition-colors">
-                {profile.firstName}, {profile.age}
-              </h3>
-            </Link>
-            {profile.city && (
-              <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1 transition-colors">
-                <MapPin className="w-3 h-3" />
-                <span className="truncate">{profile.city}</span>
-                {profile.distance !== null && <span className="shrink-0"> • {profile.distance} km</span>}
-              </p>
-            )}
-          </div>
-          
-          <div className="flex items-center gap-1 text-amber-500 shrink-0">
-            <Star className="w-4 h-4" fill="currentColor" />
-            <span className="text-sm font-medium">{profile.fameRating}</span>
-          </div>
-        </div>
-
-        {/* Tags */}
-        <div className="mb-3 min-h-6">
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className="min-h-6">
           {profile.tags && profile.tags.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {profile.tags.slice(0, 3).map(tag => (
-                <span key={tag.id} className="text-xs text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-full transition-colors">
-                  #{tag.name}
+                <span
+                  key={tag.id}
+                  className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                >
+                  {tag.name}
                 </span>
               ))}
               {profile.tags.length > 3 && (
-                <span className="text-xs text-gray-500 dark:text-gray-500">+{profile.tags.length - 3}</span>
+                <span className="text-xs text-gray-500">+{profile.tags.length - 3}</span>
               )}
             </div>
           )}
         </div>
 
-        <div className="h-6 mb-3 flex items-center">
+        <div className="min-h-4">
           {profile.commonTags > 0 && (
-            <p className="text-xs text-green-600 dark:text-green-400 flex items-center gap-1 animate-fade-in transition-colors">
-              <Hash className="w-3 h-3" />
-              {profile.commonTags} common interest{profile.commonTags > 1 ? 's' : ''}
+            <p className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
+              <Hash className="h-3 w-3" />
+              {profile.commonTags} in common
             </p>
           )}
         </div>
 
-        {/* Like button */}
-        <div className="mt-auto pt-2">
+        <div className="mt-auto">
           {profile.iLiked ? (
             <button
+              type="button"
               onClick={() => onUnlike && onUnlike(profile.id)}
-              className="w-full py-2 cursor-pointer bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors border border-gray-200 dark:border-gray-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50 py-2 text-sm text-gray-800 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
             >
-              <Heart className="w-5 h-5 text-primary-500" fill="currentColor" />
+              <Heart className="h-4 w-4 text-primary-500" fill="currentColor" />
               {isConnected ? 'Connected' : 'Liked'}
             </button>
           ) : (
             <button
+              type="button"
               onClick={() => onLike && onLike(profile.id)}
-              className="w-full py-2 cursor-pointer bg-primary-500 text-white rounded-lg flex items-center justify-center gap-2 hover:bg-primary-600 transition-colors shadow-sm"
+              className="btn-primary w-full gap-2 py-2 text-sm"
             >
-              <Heart className="w-5 h-5" />
+              <Heart className="h-4 w-4" />
               Like
             </button>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

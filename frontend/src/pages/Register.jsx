@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Input, Button, Alert } from '../components/ui/Input';
-import { Heart, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import Mark from '../components/ui/Mark';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -90,9 +91,9 @@ const Register = () => {
     <div className="min-h-[60vh] flex items-center justify-center py-8">
       <div className="card max-w-md w-full transition-colors duration-200">
         <div className="text-center mb-8">
-          <Heart className="w-12 h-12 text-primary-500 mx-auto mb-2" fill="currentColor" />
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">Create Account</h1>
-          <p className="text-gray-600 dark:text-gray-400 transition-colors">Join Matcha and find your match</p>
+          <Mark className="mx-auto mb-3 h-9 w-9 text-primary-700" />
+          <h1 className="text-3xl text-gray-900 dark:text-white">Create account</h1>
+          <p className="text-gray-600 dark:text-gray-400">A mutual like is what opens a conversation.</p>
         </div>
 
         {errors.general && <Alert type="error">{errors.general}</Alert>}

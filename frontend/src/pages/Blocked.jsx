@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { profileAPI } from '../services/api';
-import { Loader, Ban, ArrowLeft, MapPin, Star, ShieldOff } from 'lucide-react';
+import { Loader, Ban, MapPin, Star, ShieldOff, User } from 'lucide-react';
 import { Alert } from '../components/ui/Input';
 
 import { getPhotoUrl } from '../utils/format';
@@ -52,14 +52,9 @@ const Blocked = () => {
   return (
     <div>
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <Link to="/browse" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg transition-colors">
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">Blocked Users</h1>
-          <p className="text-gray-500 dark:text-gray-400 transition-colors">Manage the people you've blocked</p>
-        </div>
+      <div className="mb-6">
+        <h1 className="text-3xl text-gray-900 dark:text-white">Blocked</h1>
+        <p className="text-gray-500 dark:text-gray-400">People who can no longer see you or write to you.</p>
       </div>
 
       {/* Error */}
@@ -93,8 +88,8 @@ const Blocked = () => {
                     className="w-16 h-16 rounded-full object-cover grayscale"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center transition-colors">
-                    <span className="text-2xl">👤</span>
+                  <div className="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <User className="h-7 w-7 text-gray-400" />
                   </div>
                 )}
               </Link>

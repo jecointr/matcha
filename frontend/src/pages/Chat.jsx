@@ -161,7 +161,7 @@ const Chat = () => {
       setShowEventModal(false);
       loadEvents(activeConversation.otherUser.id);
 
-      await sendEventMessage("📅 I just proposed a date! Check the details above.");
+      await sendEventMessage("I proposed a date. The details are above.");
     } catch (err) {
       // 409 = a pending date already exists (#15); otherwise a validation/date error
       toast.error(
@@ -214,10 +214,10 @@ const Chat = () => {
       loadEvents(activeConversation.otherUser.id);
 
       const msg = status === 'accepted'
-        ? "🎉 I accepted the date!"
+        ? "I accepted the date."
         : status === 'declined'
-          ? "❌ I declined the date."
-          : "🚫 I cancelled the date.";
+          ? "I declined the date."
+          : "I cancelled the date.";
       await sendEventMessage(msg);
     } catch (err) {
       console.error('Update status failed', err);
@@ -713,7 +713,7 @@ const Chat = () => {
   const isEnded = activeConversation && activeConversation.available === false;
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] bg-white dark:bg-gray-900 rounded-lg border dark:border-gray-800 overflow-hidden transition-colors duration-200">
+    <div className="flex h-[calc(100vh-4rem)] bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 overflow-hidden">
       
       {/* Conversations list */}
       <div className={`w-full md:w-80 border-r dark:border-gray-800 flex flex-col ${activeConversation ? 'hidden md:flex' : 'flex'} transition-colors duration-200`}>

@@ -1,6 +1,7 @@
-import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, NavLink, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Heart, Bell, MessageCircle, User, LogOut, Menu, X, Compass, MapPin } from 'lucide-react';
+import { Bell, MessageCircle, User, LogOut, Menu, X, Compass, MapPin, Search, Heart, Eye } from 'lucide-react';
+import Mark from './components/ui/Mark';
 // Context
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SocketProvider, useSocket } from './context/SocketContext';
@@ -37,15 +38,20 @@ const Home = () => {
     return <Navigate to="/browse" replace />;
   }
   return (
-  <div className="text-center py-20">
-    <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Welcome to Matcha</h1>
-    <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">Find your perfect match</p>
-    <div className="space-x-4">
-      <Link to="/login" className="btn-primary">Login</Link>
-      <Link to="/register" className="btn-outline">Register</Link>
+    <div className="mx-auto max-w-2xl py-16 sm:py-28">
+      <Mark className="h-10 w-10 text-primary-700" />
+      <h1 className="mt-6 text-5xl leading-[1.05] sm:text-6xl">
+        Meet someone who likes you back.
+      </h1>
+      <p className="mt-6 max-w-lg text-lg text-gray-600 dark:text-gray-400">
+        Browse by distance, shared interests and fame. A mutual like is what opens the conversation.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to="/register" className="btn-primary px-5 py-2.5">Create account</Link>
+        <Link to="/login" className="btn-outline px-5 py-2.5">Sign in</Link>
+      </div>
     </div>
-  </div>
-);
+  );
 };
 
 const NotFound = () => (
@@ -56,10 +62,25 @@ const NotFound = () => (
   </div>
 );
 
+const navLinkClass = ({ isActive }) =>
+  `flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+    isActive
+      ? 'bg-gray-200/80 text-gray-900 dark:bg-gray-800 dark:text-white'
+      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
+  }`;
+
+const appNav = [
+  { to: '/browse', label: 'Discover', icon: Compass },
+  { to: '/search', label: 'Search', icon: Search },
+  { to: '/likes', label: 'Likes', icon: Heart },
+  { to: '/visitors', label: 'Visitors', icon: Eye },
+  { to: '/map', label: 'Map', icon: MapPin },
+];
+
 // Header component with auth and notifications
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isAuthenticated, isProfileComplete, user, logout } = useAuth();
+  const { isAuthenticated, isProfileComplete, logout } = useAuth();
   const navigate = useNavigate();
   const { unreadMessages, unreadNotifications } = useSocket();
 
@@ -74,17 +95,13 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to={!isAuthenticated ? '/' : (isProfileComplete ? '/browse' : '/complete-profile')} className="flex items-center space-x-2">
-            <img
-              src="/logo.png"
-              alt="Logo Matcha"
-              className="h-8 w-8"
-            />
-            <span className="text-xl font-bold text-gray-900 dark:text-white">Matcha</span>
+          <Link to={!isAuthenticated ? '/' : (isProfileComplete ? '/browse' : '/complete-profile')} className="flex items-center gap-2">
+            <Mark className="h-7 w-7 text-gray-900 dark:text-white" />
+            <span className="font-heading text-xl text-gray-900 dark:text-white">Matcha</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-2">
+          <nav className="hidden lg:flex items-center gap-1">
             {isAuthenticated ? (
               <>
                 {/* App nav links appear only once the profile is complete — during
@@ -92,15 +109,13 @@ const Header = () => {
                     logout) like onboarding flows in pro apps, so no links bounce back. */}
                 {isProfileComplete && (
                   <>
-                    <Link to="/browse" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                      <Compass className="h-5 w-5 mr-1" />
-                      Browse
-                    </Link>
-                    <Link to="/map" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                      <MapPin className="h-5 w-5 mr-1" />
-                      Map
-                    </Link>
-                    <Link to="/chat" className="relative text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    {appNav.map(({ to, label, icon: Icon }) => (
+                      <NavLink key={to} to={to} title={label} className={(state) => `${navLinkClass(state)} lg:px-2`}>
+                        <Icon className="h-4 w-4 shrink-0" />
+                        {label}
+                      </NavLink>
+                    ))}
+                    <Link to="/chat" className="relative rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white" title="Messages">
                       <MessageCircle className="h-6 w-6" />
                       {unreadMessages > 0 && (
                         <span className="absolute top-1 right-1 h-2.5 w-2.5 bg-red-500 rounded-full ring-2 ring-white dark:ring-gray-900"></span>
@@ -144,7 +159,7 @@ const Header = () => {
           </nav>
 
           {/* Mobile menu button */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <button
               className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -157,20 +172,20 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="md:hidden py-4 border-t dark:border-gray-800">
+          <nav className="lg:hidden py-4 border-t dark:border-gray-800">
             <div className="flex flex-col space-y-1">
               {isAuthenticated ? (
                 <>
                   {isProfileComplete && (
                     <>
-                      <Link to="/browse" className="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg flex items-center transition-colors" onClick={() => setIsMenuOpen(false)}>
-                        <Compass className="h-5 w-5 mr-2" /> Browse
-                      </Link>
-                      <Link to="/map" className="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg flex items-center transition-colors" onClick={() => setIsMenuOpen(false)}>
-                        <MapPin className="h-5 w-5 mr-2" /> Map
-                      </Link>
-                      <Link to="/chat" className="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg flex items-center justify-between transition-colors" onClick={() => setIsMenuOpen(false)}>
-                        <span className="flex items-center"><MessageCircle className="h-5 w-5 mr-2" /> Messages</span>
+                      {appNav.map(({ to, label, icon: Icon }) => (
+                        <NavLink key={to} to={to} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                          <Icon className="h-5 w-5" />
+                          {label}
+                        </NavLink>
+                      ))}
+                      <Link to="/chat" className="flex items-center justify-between rounded-lg px-3 py-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" onClick={() => setIsMenuOpen(false)}>
+                        <span className="flex items-center gap-2"><MessageCircle className="h-5 w-5" /> Messages</span>
                         {unreadMessages > 0 && <span className="h-2.5 w-2.5 bg-red-500 rounded-full"></span>}
                       </Link>
                       <Link to="/notifications" className="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg flex items-center justify-between transition-colors" onClick={() => setIsMenuOpen(false)}>
@@ -210,43 +225,34 @@ const Header = () => {
 
 // Footer component
 const Footer = () => (
-  // Ajout du fond et bordure dark mode
-  <footer className="bg-white dark:bg-gray-900 border-t dark:border-gray-800 mt-auto transition-colors">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col md:flex-row justify-between items-center">
-        <div className="flex items-center space-x-2 mb-4 md:mb-0">
-          <Heart className="h-6 w-6 text-primary-500" fill="currentColor" />
-          <span className="font-semibold text-gray-900 dark:text-white">Matcha</span>
-        </div>
-        <div className="flex space-x-6 text-sm text-gray-500 dark:text-gray-400">
-          <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">About</a>
-          <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">Privacy</a>
-          <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">Terms</a>
-          <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">Contact</a>
-        </div>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-4 md:mt-0">
-          © {new Date().getFullYear()} Matcha. All rights reserved.
-        </p>
-      </div>
+  <footer className="border-t border-gray-200 dark:border-gray-800">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+      <span className="font-heading text-base text-gray-900 dark:text-white">Matcha</span>
+      <span>© {new Date().getFullYear()}</span>
     </div>
   </footer>
 );
 
-// Main layout
-const Layout = ({ children }) => (
-  // Ajout du fond global dark mode : dark:bg-gray-950
-  <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
-    <Header />
-    <main className="flex-1">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {children}
-      </div>
-    </main>
-    <Footer />
-    {/* Modale d'appel globale : un appel entrant s'affiche sur n'importe quelle page */}
-    <VideoCallModal />
-  </div>
-);
+const Layout = ({ children }) => {
+  const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
+  const fullBleed = pathname === '/chat' || pathname === '/map';
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
+      <Header />
+      <main className="flex-1">
+        {fullBleed ? children : (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {children}
+          </div>
+        )}
+      </main>
+      {!isAuthenticated && <Footer />}
+      <VideoCallModal />
+    </div>
+  );
+};
 
 // App with routes
 const AppRoutes = () => {

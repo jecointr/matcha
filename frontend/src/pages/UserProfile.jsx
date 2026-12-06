@@ -5,8 +5,9 @@ import { useToast, useConfirm } from '../context/FeedbackContext';
 import { Alert, Button } from '../components/ui/Input';
 import { 
   MapPin, Heart, Star, Calendar, Circle, MessageCircle,
-  Flag, Ban, ChevronLeft, ChevronRight, Hash, Loader, X
+  Flag, Ban, ChevronLeft, ChevronRight, Hash, Loader, User
 } from 'lucide-react';
+import MatchMoment from '../components/ui/MatchMoment';
 
 import { getPhotoUrl } from '../utils/format';
 
@@ -152,25 +153,11 @@ const UserProfile = () => {
     <div className="max-w-4xl mx-auto">
       {/* Match alert */}
       {matchAlert && (
-        <div className="mb-6 p-4 bg-linear-to-r from-primary-500 to-pink-500 text-white rounded-lg animate-fade-in shadow-md">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="text-3xl">🎉</div>
-              <div>
-                <p className="font-semibold text-lg">It's a Match!</p>
-                <p>You and {profile.firstName} can now chat!</p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <Link to="/chat" className="px-4 py-2 bg-white text-primary-500 rounded-lg font-medium hover:bg-gray-100 transition-colors">
-                Send Message
-              </Link>
-              <button onClick={() => setMatchAlert(false)} className="p-2 hover:bg-white/20 rounded transition-colors">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </div>
+        <MatchMoment
+          name={profile.firstName}
+          photo={profile.photos?.[0]?.url}
+          onClose={() => setMatchAlert(false)}
+        />
       )}
 
       {error && <Alert type="error" onClose={() => setError('')}>{error}</Alert>}
@@ -183,11 +170,11 @@ const UserProfile = () => {
               <img
                 src={getPhotoUrl(profile.photos[currentPhotoIndex]?.url)}
                 alt={profile.firstName}
-                className="block w-full h-auto max-h-[70vh] object-contain"
+                className="block aspect-[4/5] max-h-[72vh] w-full object-cover object-top sm:aspect-[3/4]"
               />
             ) : (
-              <div className="aspect-4/3 sm:aspect-video w-full flex items-center justify-center text-gray-400 dark:text-gray-600 transition-colors">
-                <span className="text-6xl">👤</span>
+              <div className="flex aspect-[4/5] w-full items-center justify-center bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-600 sm:aspect-[3/4]">
+                <User className="h-16 w-16" />
               </div>
             )}
           </div>
@@ -245,7 +232,7 @@ const UserProfile = () => {
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white transition-colors">
+              <h1 className="text-4xl text-gray-900 dark:text-white">
                 {profile.firstName}, {profile.age}
               </h1>
               <p className="text-gray-500 dark:text-gray-400">@{profile.username}</p>

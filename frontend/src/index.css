@@ -6,20 +6,33 @@
 /* === Theme configuration === */
 @theme {
   /* Fonts */
-  --font-sans: "Open Sans", sans-serif;
-  --font-heading: "Montserrat", sans-serif;
+  --font-sans: "Source Sans 3", sans-serif;
+  --font-heading: "Fraunces", serif;
 
-  /* Primary colors */
-  --color-primary-50: #fdf2f8;
-  --color-primary-100: #fce7f3;
-  --color-primary-200: #fbcfe8;
-  --color-primary-300: #f9a8d4;
-  --color-primary-400: #f472b6;
-  --color-primary-500: #ec4899;
-  --color-primary-600: #db2777;
-  --color-primary-700: #be185d;
-  --color-primary-800: #9d174d;
-  --color-primary-900: #831843;
+  /* Warm neutrals — the whole gray scale shifts to stone so existing utilities follow */
+  --color-gray-50: #f6f3ee;
+  --color-gray-100: #efeae3;
+  --color-gray-200: #e4ddd3;
+  --color-gray-300: #d4cbc0;
+  --color-gray-400: #a3988d;
+  --color-gray-500: #7a7168;
+  --color-gray-600: #5c554e;
+  --color-gray-700: #44403c;
+  --color-gray-800: #292524;
+  --color-gray-900: #1c1917;
+  --color-gray-950: #100e0c;
+
+  /* Terracotta. Deep enough for white label text (~5.8:1). */
+  --color-primary-50: #faf6f4;
+  --color-primary-100: #f3e7e2;
+  --color-primary-200: #e6cfc6;
+  --color-primary-300: #d4aa9a;
+  --color-primary-400: #c08470;
+  --color-primary-500: #a84832;
+  --color-primary-600: #8d3c2a;
+  --color-primary-700: #743224;
+  --color-primary-800: #5c291e;
+  --color-primary-900: #3f1d15;
 
   /* Custom animation */
   --animate-fade-in: fadeIn 0.3s ease-in-out;
@@ -31,11 +44,17 @@
 
 /* === Base styles === */
 @layer base {
+  html {
+    background: #f6f3ee;
+  }
+  html.dark {
+    background: #100e0c;
+  }
   body {
     @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 antialiased font-sans transition-colors duration-200;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-gray-900 dark:text-white transition-colors duration-200;
+    @apply font-heading font-medium tracking-tight text-gray-900 dark:text-white transition-colors duration-200;
   }
   * {
     @apply border-gray-200 dark:border-gray-800 transition-colors duration-200;
@@ -68,7 +87,7 @@
   }
 
   .card {
-    @apply bg-white dark:bg-gray-900 rounded-xl shadow-sm border p-6 transition-colors duration-200;
+    @apply bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 transition-colors duration-200;
   }
 
   .badge,
@@ -82,11 +101,6 @@
 }
 
 /* --- Support Leaflet Dark Mode --- */
-
-/* Assombrir les tuiles de la carte en mode dark */
-.dark .leaflet-tile {
-  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
-}
 
 /* Round profile-photo markers for individual users on the map */
 .user-marker img {
@@ -121,4 +135,14 @@
   button {
     @apply cursor-pointer;
   }
+}
+
+/* Accent as text is too dark on the night background; buttons keep the deep fill. */
+.dark .text-primary-500,
+.dark .hover\:text-primary-500:hover,
+.dark .text-primary-600,
+.dark .hover\:text-primary-600:hover,
+.dark .text-primary-700,
+.dark .text-primary-800 {
+  color: #e4b2a4;
 }

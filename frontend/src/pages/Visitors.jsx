@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { matchAPI, profileAPI } from '../services/api';
-import { Loader, Eye, ArrowLeft, MapPin, Star, Circle } from 'lucide-react';
+import { Loader, Eye, MapPin, Star, Circle, User } from 'lucide-react';
 import { Alert } from '../components/ui/Input';
 
 import { getPhotoUrl, timeAgo } from '../utils/format';
@@ -40,14 +40,9 @@ const Visitors = () => {
   return (
     <div>
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <Link to="/browse" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg transition-colors">
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">Profile Visitors</h1>
-          <p className="text-gray-500 dark:text-gray-400 transition-colors">See who viewed your profile</p>
-        </div>
+      <div className="mb-6">
+        <h1 className="text-3xl text-gray-900 dark:text-white">Visitors</h1>
+        <p className="text-gray-500 dark:text-gray-400">People who opened your profile.</p>
       </div>
 
       {/* Error */}
@@ -82,8 +77,8 @@ const Visitors = () => {
                     className="w-16 h-16 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center transition-colors">
-                    <span className="text-2xl">👤</span>
+                  <div className="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <User className="h-7 w-7 text-gray-400" />
                   </div>
                 )}
                 {visitor.isOnline && (

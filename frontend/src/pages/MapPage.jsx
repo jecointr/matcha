@@ -60,6 +60,7 @@ const MapPage = () => {
   const [locating, setLocating] = useState(false);
   // Bumped to force the map to recenter on the user even if coords are unchanged.
   const [recenterNonce, setRecenterNonce] = useState(0);
+  const [darkMap, setDarkMap] = useState(() => document.documentElement.classList.contains('dark'));
   // The map REQUIRES precise GPS: without a granted geolocation the user is
   // neither shown nor able to view the map (the rest of the app still works).
   // This avoids plotting anyone at a declared/manual — i.e. potentially fake —
@@ -78,6 +79,13 @@ const MapPage = () => {
   //   map      → the interactive map
   const [phase, setPhase] = useState('checking');
   const [pending, setPending] = useState(null);   // { lat, lng, city, country }
+
+  useEffect(() => {
+    const sync = () => setDarkMap(document.documentElement.classList.contains('dark'));
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
   const [confirming, setConfirming] = useState(false);
 
   // Persist the chosen position (consent=true → joins the precise-GPS map) and
@@ -200,7 +208,7 @@ const MapPage = () => {
   // Spinner while reading the permission on mount or acquiring the position.
   if (phase === 'checking' || phase === 'locating') {
     return (
-      <div className="flex h-[calc(100vh-140px)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+      <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
         <div className="text-center">
           <Loader className="w-10 h-10 animate-spin text-primary-500 mx-auto" />
           {phase === 'locating' && (
@@ -214,7 +222,7 @@ const MapPage = () => {
   // App-level intro shown BEFORE the native browser prompt.
   if (phase === 'intro') {
     return (
-      <div className="flex h-[calc(100vh-140px)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+      <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
         <div className="max-w-md text-center px-6">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 dark:bg-primary-900/20">
             <MapPin className="h-8 w-8 text-primary-500" />
@@ -243,7 +251,7 @@ const MapPage = () => {
   // account location is overwritten.
   if (phase === 'confirm' && pending) {
     return (
-      <div className="flex h-[calc(100vh-140px)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+      <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
         <div className="max-w-md text-center px-6">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 dark:bg-primary-900/20">
             <MapPin className="h-8 w-8 text-primary-500" />
@@ -291,7 +299,7 @@ const MapPage = () => {
   // Gate: permission denied or unavailable.
   if (phase === 'denied' || !myLocation) {
     return (
-      <div className="flex h-[calc(100vh-140px)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+      <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
         <div className="max-w-md text-center px-6">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 dark:bg-primary-900/20">
             <MapPin className="h-8 w-8 text-primary-500" />
@@ -320,7 +328,7 @@ const MapPage = () => {
   }
 
   return (
-    <div className="h-[calc(100vh-140px)] w-full relative rounded-xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-800 transition-colors duration-200">
+    <div className="h-[calc(100vh-4rem)] w-full relative overflow-hidden border-t border-gray-200 dark:border-gray-800">
       
       {/* Geolocation button */}
       <button
@@ -344,8 +352,11 @@ const MapPage = () => {
         className="z-10"
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          key={darkMap ? 'dark' : 'light'}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          url={darkMap
+            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+            : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'}
         />
         
         <RecenterMap lat={myLocation.lat} lng={myLocation.lng} nonce={recenterNonce} />

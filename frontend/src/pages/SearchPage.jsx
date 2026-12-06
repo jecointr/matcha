@@ -90,8 +90,8 @@ const SearchPage = () => {
     <div>
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Advanced Search</h1>
-        <p className="text-gray-500 dark:text-gray-400">Find exactly who you're looking for</p>
+        <h1 className="text-3xl text-gray-900 dark:text-white">Search</h1>
+        <p className="text-gray-500 dark:text-gray-400">Age, distance, fame, interests — then sort the list.</p>
       </div>
 
       {/* Filters */}

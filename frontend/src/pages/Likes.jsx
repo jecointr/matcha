@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { matchAPI, profileAPI } from '../services/api';
 import ProfileCard from '../components/profiles/ProfileCard';
-import { Loader, Heart, Users, ArrowLeft } from 'lucide-react';
+import { Loader, Heart, Users } from 'lucide-react';
 import { Alert } from '../components/ui/Input';
 
 const Likes = () => {
@@ -109,17 +109,9 @@ const Likes = () => {
   return (
     <div className="transition-colors duration-200">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <Link 
-          to="/browse" 
-          className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">Likes & Matches</h1>
-          <p className="text-gray-500 dark:text-gray-400 transition-colors">See who's interested in you</p>
-        </div>
+      <div className="mb-6">
+        <h1 className="text-3xl text-gray-900 dark:text-white">Likes</h1>
+        <p className="text-gray-500 dark:text-gray-400">Who liked you, who you liked, and your matches.</p>
       </div>
 
       {/* Tabs */}
