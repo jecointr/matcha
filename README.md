@@ -26,7 +26,7 @@ Projet [42](https://www.42.fr) (Matcha). Usage éducatif uniquement.
 | Frontend | React 19, Vite, Tailwind CSS 4, Leaflet, Socket.io-client, simple-peer |
 | Backend | Node.js, Express 5, PostgreSQL 18, Socket.io |
 | Auth | JWT (`Authorization: Bearer`), bcryptjs (12 rounds) |
-| Mail (dev) | MailDev |
+| Mail (dev) | Mailpit |
 | Infra | Docker Compose, Nginx (reverse proxy) |
 
 Contraintes du sujet 42 : SQL à la main (`pg`, requêtes paramétrées), validateurs maison (`backend/src/utils/validators.js`), pas d’ORM ni de librairie de validation.
@@ -40,12 +40,12 @@ Navigateur (Vite :5173  ou  Nginx :8080)
 API Express + Socket.io (:3000)
         │
         ├── PostgreSQL (:5432)     comptes, photos, likes, chat, events
-        ├── MailDev (:1025 / :1080)
+        ├── Mailpit (:1025 / :8025)
         ├── Google / GitHub        OAuth (optionnel)
         └── Disque local           ./backend/uploads  (photos)
 ```
 
-Docker lance **toute** la stack : Postgres, API, frontend Vite, Nginx et MailDev.
+Docker lance **toute** la stack : Postgres, API, frontend Vite, Nginx et Mailpit.
 
 En dev, le navigateur parle à l’API sur `:3000`. Derrière Nginx, `/api`, `/socket.io` et `/uploads` sont same-origin. Un like mutuel crée la conversation ; un unlike la coupe et mute les notifications suivantes de cette personne. Le fame rating (0–100) est recalculé à partir des likes, visites, matchs et signalements.
 
@@ -83,7 +83,7 @@ docker exec -it matcha_backend npm run seed:photos
 | Frontend (Vite) | [http://localhost:5173](http://localhost:5173) |
 | API | [http://localhost:3000](http://localhost:3000) |
 | Nginx | [http://localhost:8080](http://localhost:8080) |
-| MailDev | [http://localhost:1080](http://localhost:1080) |
+| Mailpit | [http://localhost:8025](http://localhost:8025) |
 
 Le seed crée **520** profils (France, moitié autour de Paris). Mot de passe commun :
 
@@ -92,7 +92,7 @@ Le seed crée **520** profils (France, moitié autour de Paris). Mot de passe co
 | Username | `firstname_lastname_<index>` (ex. `sarah_martin_42`) |
 | Mot de passe | `Password123!` |
 
-Les mails de vérif / reset apparaissent dans MailDev : [http://localhost:1080](http://localhost:1080).
+Les mails de vérif / reset apparaissent dans Mailpit : [http://localhost:8025](http://localhost:8025).
 
 Callbacks OAuth locaux (à déclarer côté provider) :
 
@@ -109,7 +109,7 @@ Les variables vivent dans `.env` à la racine (pas de fichiers séparés front /
 | --- | --- |
 | `DB_*` | Postgres — port hôte **5432** |
 | `JWT_SECRET` / `JWT_EXPIRES_IN` | Sessions (défaut 7 jours) |
-| `MAIL_*` / `MAIL_FROM` | Mail (MailDev en local) |
+| `MAIL_*` / `MAIL_FROM` | Mail (Mailpit en local) |
 | `FRONTEND_URL` | Liens des emails, redirects OAuth |
 | `BACKEND_URL` | Callbacks OAuth |
 | `CORS_ORIGINS` | Origines autorisées en production |
@@ -175,7 +175,7 @@ matcha/
 │       └── services/        axios + JWT
 ├── database/                init.sql (schéma + tags)
 ├── nginx/                   reverse proxy
-├── docker-compose.yml       Postgres 5432, API 3000, Vite 5173, Nginx 8080, MailDev 1080
+├── docker-compose.yml       Postgres 5432, API 3000, Vite 5173, Nginx 8080, Mailpit 8025
 └── .env.example
 ```
 

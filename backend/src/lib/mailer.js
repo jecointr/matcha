@@ -11,7 +11,7 @@ const escapeHtml = (str) =>
 
 // Create transporter
 const transporter = nodemailer.createTransport({
-  host: process.env.MAIL_HOST || 'maildev',
+  host: process.env.MAIL_HOST || 'mailpit',
   port: parseInt(process.env.MAIL_PORT) || 1025,
   secure: false, // true for 465, false for other ports
   auth: process.env.MAIL_USER ? {
