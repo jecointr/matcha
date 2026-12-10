@@ -121,7 +121,7 @@ const ResetPassword = () => {
           />
 
           <div className="text-sm text-gray-500 mb-4">
-            Password must contain at least 8 characters, including uppercase, lowercase, number, and special character.
+            Password must contain at least 8 characters, including uppercase, lowercase, number, and special character. It must not contain a common English word such as password or welcome.
           </div>
 
           <Button type="submit" loading={loading} className="w-full">

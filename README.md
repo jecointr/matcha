@@ -152,7 +152,7 @@ JWT dans `Authorization: Bearer` (stocké côté SPA). Le middleware JWT est glo
 | `GET /api/notifications` · `PUT …/read` · `PUT …/read-all` | Notifications |
 | `POST /api/events` · `GET /api/events/:targetId` · `PUT /api/events/:id/status` | Rendez-vous |
 
-Mot de passe local : 8–128 caractères, majuscule, minuscule, chiffre et caractère spécial. Un mot de dictionnaire, quelle que soit la langue, échoue à ces règles.
+Mot de passe local : 8–128 caractères, majuscule, minuscule, chiffre et caractère spécial. Les lettres ne doivent pas contenir un de ces mots anglais : password, welcome, monkey, dragon, sunshine, princess, football, baseball, master, shadow, superman, whatever.
 
 ## Structure
 

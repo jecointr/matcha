@@ -20,12 +20,23 @@ export const isValidUsername = (username) => {
   return usernameRegex.test(username);
 };
 
+// Common English words rejected inside a password. Digits and symbols are
+// stripped first, so "Password123!" still matches "password".
+const COMMON_WORDS = [
+  'password', 'welcome', 'monkey', 'dragon', 'sunshine', 'princess',
+  'football', 'baseball', 'master', 'shadow', 'superman', 'whatever',
+];
+
+const containsCommonWord = (password) => {
+  const letters = password.toLowerCase().replace(/[^a-z]/g, '');
+  return COMMON_WORDS.some((word) => letters.includes(word));
+};
+
 /**
  * Validate password strength
  * - At least 8 characters
  * - Contains uppercase, lowercase, number, special char
- * A dictionary word fails these rules in any language: it has no digit
- * and no special character.
+ * - Letters must not contain a common English word from COMMON_WORDS
  */
 export const validatePassword = (password) => {
   const errors = [];
@@ -56,6 +67,10 @@ export const validatePassword = (password) => {
   
   if (!/[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]/.test(password)) {
     errors.push('Password must contain at least one special character');
+  }
+
+  if (containsCommonWord(password)) {
+    errors.push('Password must not contain a common dictionary word');
   }
   
   return { valid: errors.length === 0, errors };
