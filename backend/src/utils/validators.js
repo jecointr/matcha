@@ -2,24 +2,6 @@
  * Manual validators - No external validation library (per project requirements)
  */
 
-// Common weak passwords list (top 100 most common)
-const COMMON_PASSWORDS = new Set([
-  'password', '123456', '12345678', 'qwerty', 'abc123', 'monkey', '1234567',
-  'letmein', 'trustno1', 'dragon', 'baseball', 'iloveyou', 'master', 'sunshine',
-  'ashley', 'bailey', 'shadow', '123123', '654321', 'superman', 'qazwsx',
-  'michael', 'football', 'password1', 'password123', 'batman', 'login',
-  'admin', 'welcome', 'hello', 'charlie', 'donald', 'password2', 'qwerty123',
-  'admin123', 'root', 'toor', 'pass', 'test', 'guest', 'master123', 'changeme',
-  'passwd', 'administrator', 'manager', 'love', 'soccer', 'killer', 'george',
-  'princess', 'pepper', 'joshua', 'computer', 'hockey', 'access', 'thunder',
-  'starwars', 'asshole', 'jennifer', 'hunter', 'ginger', 'jessica', 'andrew',
-  'matthew', 'michelle', 'hannah', 'william', 'austin', 'nicole', 'daniel',
-  'zxcvbn', 'fuckyou', 'jordan', 'andrew', 'taylor', 'robert', 'thomas',
-  'joseph', 'james', 'john', 'david', 'liverpool', 'arsenal', 'chelsea',
-  'daniel123', 'guitar', 'summer', 'buster', 'yankees', 'corvette', 'cheese',
-  'cookie', 'merlin', 'wizard', 'purple', 'orange', 'yellow', 'flower'
-]);
-
 /**
  * Validate email format
  */
@@ -42,7 +24,8 @@ export const isValidUsername = (username) => {
  * Validate password strength
  * - At least 8 characters
  * - Contains uppercase, lowercase, number, special char
- * - Not a common password
+ * A dictionary word fails these rules in any language: it has no digit
+ * and no special character.
  */
 export const validatePassword = (password) => {
   const errors = [];
@@ -73,10 +56,6 @@ export const validatePassword = (password) => {
   
   if (!/[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]/.test(password)) {
     errors.push('Password must contain at least one special character');
-  }
-  
-  if (COMMON_PASSWORDS.has(password.toLowerCase())) {
-    errors.push('This password is too common. Please choose a stronger password');
   }
   
   return { valid: errors.length === 0, errors };
