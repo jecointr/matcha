@@ -1,6 +1,6 @@
 import { useCall } from '../../context/CallContext';
 import { PhoneOff, Phone, PhoneIncoming, Mic, MicOff, Video, VideoOff } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { getPhotoUrl } from '../../utils/format';
 import { startRingback, startRingtone } from '../../utils/callSounds';
 
@@ -34,6 +34,18 @@ const VideoCallModal = () => {
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
 
+  // The modal stays mounted between calls, so a mute would otherwise stick.
+  // Every call opens a fresh stream with the microphone enabled.
+  const callActive = Boolean(isCalling || call);
+  const wasActive = useRef(false);
+  if (callActive !== wasActive.current) {
+    wasActive.current = callActive;
+    if (callActive) {
+      if (!micOn) setMicOn(true);
+      if (!camOn) setCamOn(true);
+    }
+  }
+
   const isVideoCall = callType === 'video';
   const isIncomingRinging = call?.isReceivingCall && !callAccepted;
 
@@ -63,19 +75,20 @@ const VideoCallModal = () => {
   }, [isIncomingRinging]);
 
   useEffect(() => {
-    if (stream) {
-      const videoTracks = stream.getVideoTracks();
-      setCamOn(videoTracks.length > 0 && videoTracks[0].enabled);
-    }
+    if (!stream) return;
+    const audioTracks = stream.getAudioTracks();
+    setMicOn(audioTracks.length > 0 && audioTracks[0].enabled);
+    const videoTracks = stream.getVideoTracks();
+    setCamOn(videoTracks.length > 0 && videoTracks[0].enabled);
   }, [stream]);
 
   if (!isCalling && !call) return null;
 
   const toggleMic = () => {
-    if (stream) {
-      stream.getAudioTracks()[0].enabled = !micOn;
-      setMicOn(!micOn);
-    }
+    const track = stream?.getAudioTracks()[0];
+    if (!track) return;
+    track.enabled = !track.enabled;
+    setMicOn(track.enabled);
   };
 
   const toggleCam = () => {
