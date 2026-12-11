@@ -170,7 +170,7 @@ async function seed() {
     console.log(`📌 Found ${existingTags.length} existing tags`);
 
     // Hash a common password for all seed users (for testing)
-    const passwordHash = await bcrypt.hash('Password123!', 12);
+    const passwordHash = await bcrypt.hash('Test123!', 12);
     console.log('🔐 Generated password hash');
 
     const TOTAL_USERS = 520;
@@ -352,7 +352,7 @@ async function seed() {
     console.log('='.repeat(50));
     console.log('\n🎉 Seed completed successfully!\n');
     console.log('📝 Test credentials for all seeded users:');
-    console.log('   Password: Password123!\n');
+    console.log('   Password: Test123!\n');
 
   } catch (error) {
     console.error('❌ Seed failed:', error);

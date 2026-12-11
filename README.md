@@ -90,7 +90,7 @@ Le seed crée **520** profils (France, moitié autour de Paris). Mot de passe co
 | | |
 | --- | --- |
 | Username | `firstname_lastname_<index>` (ex. `sarah_martin_42`) |
-| Mot de passe | `Password123!` |
+| Mot de passe | `Test123!` |
 
 Les mails de vérif / reset apparaissent dans Mailpit : [http://localhost:8025](http://localhost:8025).
 
